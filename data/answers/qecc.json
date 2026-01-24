@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-01-23T17:45:52.142993+00:00",
+  "query": "quantum error correction stabilizer codes",
+  "model": "google/flan-t5-base",
+  "encoder_limit": 512,
+  "effective_encoder_limit": 512,
+  "max_new_tokens": 256,
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 50,
+  "used_chunks": [],
+  "answer": "I don't know"
+}

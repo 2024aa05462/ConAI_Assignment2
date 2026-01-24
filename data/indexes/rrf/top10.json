@@ -1,0 +1,112 @@
+[
+  {
+    "rrf_score": 0.03278688524590164,
+    "dense_rank": 1,
+    "sparse_rank": 1,
+    "chunk_id": "wkp:a925bf3c:00023",
+    "title": "<span class=\"mw-page-title-main\">Cryptanalysis</span>",
+    "url": "https://en.wikipedia.org/wiki/Cryptanalysis",
+    "chunk_index": 23,
+    "total_chunks": 25,
+    "text": "1– 13, ISBN 978-0-19-280132-6 Singh, Simon (1999), The Code Book: The Science of Secrecy from Ancient Egypt to Quantum Cryptography , London, England: Fourth Estate, pp. 143– 189, ISBN 1-85702-879-1 Smith, Michael (2000), The Emperor's Codes: Bletchley Park and the breaking of Japan's secret ciphers , London, England: Random House, ISBN 0-593-04641-2 Tutte, W. T. (19 June 1998), Fish and I (PDF) , archived from the original (PDF) on 10 July 2007 , retrieved 7 October 2010 Transcript of a lecture given by Prof. Tutte at the University of Waterloo Winterbotham, F.W. (2000) , The Ultra secret: the inside story of Operation Ultra, Bletchley Park and Enigma , London: Orion Books Ltd., ISBN 978-0-7528-3751-2 , OCLC 222735270 Further reading Bard, Gregory V. (2009). Algebraic Cryptanalysis . Springer. ISBN 978-1-4419-1019-6 . Hinek, M. Jason (2009). Cryptanalysis of RSA and Its Variants . CRC Press. ISBN 978-1-4200-7518-2 . Joux, Antoine (2009). Algorithmic Cryptanalysis . CRC Press. ISBN 978-1-4200-7002-6 . Junod, Pascal; Canteaut, Anne (2011). Advanced Linear Cryptanalysis of Block and Stream Ciphers . IOS Press. ISBN 978-1-60750-844-1 . Stamp, Mark; Low, Richard (2007). Applied Cryptanalysis: Breaking Ciphers in the Real World . John Wiley & Sons."
+  },
+  {
+    "rrf_score": 0.03149801587301587,
+    "dense_rank": 4,
+    "sparse_rank": 3,
+    "chunk_id": "wkp:a925bf3c:00014",
+    "title": "<span class=\"mw-page-title-main\">Cryptanalysis</span>",
+    "url": "https://en.wikipedia.org/wiki/Cryptanalysis",
+    "chunk_index": 14,
+    "total_chunks": 25,
+    "text": "Attacking cryptographic hash systems Birthday attack Hash function security summary Rainbow table Side-channel attacks Black-bag cryptanalysis Man-in-the-middle attack Power analysis Replay attack Rubber-hose cryptanalysis Timing analysis Quantum computing applications for cryptanalysis Quantum computers , which are still in the early phases of research, have potential use in cryptanalysis. For example, Shor's Algorithm could factor large numbers in polynomial time , in effect breaking some commonly used forms of public-key encryption. By using Grover's algorithm on a quantum computer, brute-force key search can be made quadratically faster. However, this could be countered by doubling the key length. See also Economics of security Global surveillance – Mass surveillance across national borders Information assurance – Multi-disciplinary methods for decision support systems security, a term for information security often used in government Information security – Protecting information by mitigating risk, the overarching goal of most cryptography National Cipher Challenge Security engineering – Process of incorporating security controls into an information system, the design of applications and protocols Security vulnerability – Exploitable weakness in a computer system Pages displaying short descriptions of redirect targets ; vulnerabilities can include cryptographic or other flaws Topics in cryptography Zendian Problem – Exercise in communication intelligence Pages displaying short descriptions of redirect targets Historic cryptanalysts Conel Hugh O'Donel Alexander Charles Babbage Fredson Bowers Lambros D. Callimahos Joan Clarke Alastair Denniston Agnes Meyer Driscoll Elizebeth Friedman William F. Friedman Meredith Gardner Friedrich Kasiski Al-Kindi Dilly Knox Solomon Kullback Marian Rejewski Joseph Rochefort , whose contributions affected the outcome of the Battle of Midway Frank Rowlett Abraham Sinkov Giovanni Soro , the Renaissance's first outstanding cryptanalyst John Tiltman Alan Turing William T. Tutte John Wallis – 17th-century English mathematician William Stone Weedon – worked with Fredson Bowers in World War II Herbert Yardley References ^ a b Dooley, John F. (2024)."
+  },
+  {
+    "rrf_score": 0.030303030303030304,
+    "dense_rank": 6,
+    "sparse_rank": 6,
+    "chunk_id": "wkp:88855f69:00000",
+    "title": "<span class=\"mw-page-title-main\">Area code 710</span>",
+    "url": "https://en.wikipedia.org/wiki/Area_code_710",
+    "chunk_index": 0,
+    "total_chunks": 2,
+    "text": "Area code 710 is a special area code in the North American Numbering Plan (NANP). It was reserved for the federal government of the United States in 1983 for emergency services. Since 1994, the area code has provided access for authorized personnel to the Government Emergency Telecommunications Service (GETS) in the United States, and the Canadian local exchange carriers, and cellular/PCS networks. Previously, it was a Service Access Code (SAC) in the Teletypewriter Exchange Service (TWX) for the northeastern part of the United States. History Dialing prefixes of the form N10 , where N is any digit from 2 to 9 , were not initially assigned in the nationwide numbering plan which was designed in the post-World War II era, and announced in October 1947. By the 1960s, these area codes were designated and reserved from general assignment as Service Access Codes (SAC). Teletypewriter Exchange Service In 1962, AT&T assigned the first N10 code in area code 510, for conversion to dial service of the Teletypewriter Exchange Service (TWX) in the United States. Later in the decade, the TWX dial system was extended with the new prefixes 710, 810, and 910. 710 was assigned to a region comprising the northeast of the United States (New England, New York, New Jersey, Pennsylvania, Maryland, the District of Columbia, Virginia, and West Virginia). Telex use of prefix 710 was decommissioned in 1981, and became available for assignment as a normal area code. United States government The area code is reserved for use by the United States Government. It is used in the Government Emergency Telecommunications Service (GETS), is intended for emergencies or crisis situations when the landline network is congested and the probability of completing a normal call is reduced."
+  },
+  {
+    "rrf_score": 0.029571646010002173,
+    "dense_rank": 3,
+    "sparse_rank": 13,
+    "chunk_id": "wkp:a925bf3c:00022",
+    "title": "<span class=\"mw-page-title-main\">Cryptanalysis</span>",
+    "url": "https://en.wikipedia.org/wiki/Cryptanalysis",
+    "chunk_index": 22,
+    "total_chunks": 25,
+    "text": ", Military Cryptanalysis , Part I, ISBN 0-89412-044-1 Friedman, William F., Military Cryptanalysis, Part II, ISBN 0-89412-064-6 Friedman, William F., Military Cryptanalysis, Part III, Simpler Varieties of Aperiodic Substitution Systems, ISBN 0-89412-196-0 Friedman, William F., Military Cryptanalysis, Part IV, Transposition and Fractionating Systems, ISBN 0-89412-198-7 Friedman, William F. and Lambros D. Callimahos , Military Cryptanalytics , Part I, Volume 1, ISBN 0-89412-073-5 Friedman, William F. and Lambros D. Callimahos, Military Cryptanalytics, Part I, Volume 2, ISBN 0-89412-074-3 Friedman, William F. and Lambros D. Callimahos, Military Cryptanalytics, Part II, Volume 1, ISBN 0-89412-075-1 Friedman, William F. and Lambros D. Callimahos, Military Cryptanalytics, Part II, Volume 2, ISBN 0-89412-076-X Hinsley, F. H. (1993), \"Introduction: The influence of Ultra in the Second World War\", in Hinsley, F.H. ; Stripp, Alan (eds.), Codebreakers: The inside story of Bletchley Park , Oxford: Oxford University Press, pp. 1– 13, ISBN 978-0-19-280132-6 Singh, Simon (1999), The Code Book: The Science of Secrecy from Ancient Egypt to Quantum Cryptography , London, England: Fourth Estate, pp."
+  },
+  {
+    "rrf_score": 0.027692895339954164,
+    "dense_rank": 8,
+    "sparse_rank": 17,
+    "chunk_id": "wkp:88855f69:00001",
+    "title": "<span class=\"mw-page-title-main\">Area code 710</span>",
+    "url": "https://en.wikipedia.org/wiki/Area_code_710",
+    "chunk_index": 1,
+    "total_chunks": 2,
+    "text": "United States government The area code is reserved for use by the United States Government. It is used in the Government Emergency Telecommunications Service (GETS), is intended for emergencies or crisis situations when the landline network is congested and the probability of completing a normal call is reduced. It provides alternate carrier routing, high probability of completion, trunk queuing and exemptions from network management controls. A special access code of 12 digits is required for using the service. Upon dialing this telephone number, a beep prompts the caller to enter the access code. Thus authorized, the caller is prompted to dial the destination number ( area code and number). If an access code is not entered, the call is redirected to a human operator who asks for the access code. As of December 2006, the area code had only one known working telephone number, 710-627-4387 (710-NCS-GETS) for the Government Emergency Telecommunications Service (GETS) in the National Communications System (NCS). See also List of North American Numbering Plan area codes References ^ \"Planning Letter PL-609: 710 Numbering Plan Area (NPA) for the U.S. Government\" (PDF) . NANPA. 2023-01-26 . Retrieved 2023-03-05 . ^ Tyberghein, E.J. (July 1962). \"TWX Goes Dial\". Bell Laboratories Record : 232. ^ \"Traffic Routing Guide\" (PDF) . AT&T. 1975. pp. Sec. 15-16. ^ \"About Priority Telecommunications Services | CISA\" . ^ \"AT&T Wholesale - Southeast Region - Products & Services - Intelligent Network Services\" . Archived from the original on 2009-09-24 . Retrieved 2014-10-26 ."
+  },
+  {
+    "rrf_score": 0.027031963470319637,
+    "dense_rank": 13,
+    "sparse_rank": 15,
+    "chunk_id": "wkp:a925bf3c:00020",
+    "title": "<span class=\"mw-page-title-main\">Cryptanalysis</span>",
+    "url": "https://en.wikipedia.org/wiki/Cryptanalysis",
+    "chunk_index": 20,
+    "total_chunks": 25,
+    "text": "Retrieved 2017-01-17 . ^ Daniel J. Bernstein (2010-03-03). \"Grover vs. McEliece\" (PDF) . Archived (PDF) from the original on 2022-10-10. Sources Ibrahim A. Al-Kadi ,\"The origins of cryptology: The Arab contributions\", Cryptologia , 16(2) (April 1992) pp. 97–126. Friedrich L. Bauer: \"Decrypted Secrets\". Springer 2002. ISBN 3-540-42674-4 Budiansky, Stephen (10 October 2000), Battle of wits: The Complete Story of Codebreaking in World War II , Free Press, ISBN 978-0-684-85932-3 Burke, Colin B. (2002). \"It Wasn't All Magic: The Early Struggle to Automate Cryptanalysis, 1930s–1960s\" . Fort Meade: Center for Cryptologic History, National Security Agency. Calvocoressi, Peter (2001) , Top Secret Ultra , Cleobury Mortimer, Shropshire: M & M Baldwin, ISBN 0-947712-41-0 Churchhouse, Robert (2002), Codes and Ciphers: Julius Caesar, the Enigma and the Internet , Cambridge, England: Cambridge University Press, ISBN 978-0-521-00890-7 Copeland, B. Jack , ed. (2006), Colossus: The Secrets of Bletchley Park's Codebreaking Computers , Oxford, England: Oxford University Press, ISBN 978-0-19-284055-4 Helen Fouché Gaines, \"Cryptanalysis\", 1939, Dover. ISBN 0-486-20097-3 David Kahn , \" The Codebreakers – The Story of Secret Writing\", 1967."
+  },
+  {
+    "rrf_score": 0.016129032258064516,
+    "dense_rank": 2,
+    "sparse_rank": null,
+    "chunk_id": "wkp:a925bf3c:00021",
+    "title": "<span class=\"mw-page-title-main\">Cryptanalysis</span>",
+    "url": "https://en.wikipedia.org/wiki/Cryptanalysis",
+    "chunk_index": 21,
+    "total_chunks": 25,
+    "text": "(2006), Colossus: The Secrets of Bletchley Park's Codebreaking Computers , Oxford, England: Oxford University Press, ISBN 978-0-19-284055-4 Helen Fouché Gaines, \"Cryptanalysis\", 1939, Dover. ISBN 0-486-20097-3 David Kahn , \" The Codebreakers – The Story of Secret Writing\", 1967. ISBN 0-684-83130-9 Lars R. Knudsen : Contemporary Block Ciphers. Lectures on Data Security 1998: 105–126 Schneier, Bruce (January 2000). \"A Self-Study Course in Block-Cipher Cryptanalysis\" . Cryptologia . 24 (1): 18– 34. doi : 10.1080/0161-110091888754 . S2CID 53307028 . Archived from the original on 2015-09-11 . Retrieved 2011-01-11 . Abraham Sinkov , Elementary Cryptanalysis: A Mathematical Approach , Mathematical Association of America, 1966. ISBN 0-88385-622-0 Christopher Swenson , Modern Cryptanalysis: Techniques for Advanced Code Breaking, ISBN 978-0-470-13593-8 Friedman, William F. , Military Cryptanalysis , Part I, ISBN 0-89412-044-1 Friedman, William F., Military Cryptanalysis, Part II, ISBN 0-89412-064-6 Friedman, William F., Military Cryptanalysis, Part III, Simpler Varieties of Aperiodic Substitution Systems, ISBN 0-89412-196-0 Friedman, William F., Military Cryptanalysis, Part IV, Transposition and Fractionating Systems, ISBN 0-89412-198-7 Friedman, William F. and Lambros D."
+  },
+  {
+    "rrf_score": 0.016129032258064516,
+    "dense_rank": null,
+    "sparse_rank": 2,
+    "chunk_id": "wkp:a925bf3c:00010",
+    "title": "<span class=\"mw-page-title-main\">Cryptanalysis</span>",
+    "url": "https://en.wikipedia.org/wiki/Cryptanalysis",
+    "chunk_index": 10,
+    "total_chunks": 25,
+    "text": "(With only two plaintexts in depth, the analyst may not know which one corresponds to which ciphertext, but in practice this is not a large problem.) When a recovered plaintext is then combined with its ciphertext, the key is revealed: Knowledge of a key then allows the analyst to read other messages encrypted with the same key, and knowledge of a set of related keys may allow cryptanalysts to diagnose the system used for constructing them. Development of modern cryptography Governments have long recognized the potential benefits of cryptanalysis for intelligence , both military and diplomatic, and established dedicated organizations devoted to breaking the codes and ciphers of other nations, for example, GCHQ and the NSA , organizations which are still very active today. Even though computation was used to great effect in the cryptanalysis of the Lorenz cipher and other systems during World War II, it also made possible new methods of cryptography orders of magnitude more complex than ever before. Taken as a whole, modern cryptography has become much more impervious to cryptanalysis than the pen-and-paper systems of the past, and now seems to have the upper hand against pure cryptanalysis. [ citation needed ] The historian David Kahn notes: Many are the cryptosystems offered by the hundreds of commercial vendors today that cannot be broken by any known methods of cryptanalysis. Indeed, in such systems even a chosen plaintext attack , in which a selected plaintext is matched against its ciphertext, cannot yield the key that unlock[s] other messages. In a sense, then, cryptanalysis is dead. But that is not the end of the story. Cryptanalysis may be dead, but there is – to mix my metaphors – more than one way to skin a cat. Kahn goes on to mention increased opportunities for interception, bugging , side channel attacks , and quantum computers as replacements for the traditional means of cryptanalysis."
+  },
+  {
+    "rrf_score": 0.015625,
+    "dense_rank": null,
+    "sparse_rank": 4,
+    "chunk_id": "wkp:968e2a23:00000",
+    "title": "<span class=\"mw-page-title-main\">Clapham Rovers F.C.</span>",
+    "url": "https://en.wikipedia.org/wiki/Clapham_Rovers_F.C.",
+    "chunk_index": 0,
+    "total_chunks": 6,
+    "text": "Clapham Rovers was a leading English sports organisation in the two dominant codes of football, association football and rugby union . It was founded in 1869 and was a prominent club in the late 19th century, but was dissolved in 1914 amid World War I . The club played variously on Clapham Common , Tooting Bec Common , and Wandsworth Common and wore a cerise and French-grey kit. History The club was formed on 10 August 1869 by a meeting arranged by W. E. Rawlinson, who, on the formation of the club, was elected honorary secretary. At this first meeting, it was agreed to play under both codes, with association rules to be played one week, and rugby the next. This peculiar feature in the constitution of the club obtained for the club the sobriquet of the \"Hybrid Club\". The first match was played on 25 September 1869, against the Wanderers , at that time arguably the strongest association club. Despite the prowess of their opponents the Rovers won 1–0. The Rovers were equally successful under rugby rules, and such was their gathering reputation by January 1870, they had sufficient membership to enable the club to play two matches every Saturday, one under each code. At the close of the 1870 season, only two matches had been lost, one under each rule, and in both instances, the return match was won, (under rugby rules, with the Marlborough Nomads ; under association, with Charterhouse School ). Clapham Rovers were one of the fifteen teams to play in the first edition of the FA Cup , in 1871–72 . The first ever FA Cup goal was scored by Clapham Rovers' Jarvis Kenrick , in a 3–0 victory over Upton Park on 11 November 1871."
+  },
+  {
+    "rrf_score": 0.015384615384615385,
+    "dense_rank": 5,
+    "sparse_rank": null,
+    "chunk_id": "wkp:a925bf3c:00018",
+    "title": "<span class=\"mw-page-title-main\">Cryptanalysis</span>",
+    "url": "https://en.wikipedia.org/wiki/Cryptanalysis",
+    "chunk_index": 18,
+    "total_chunks": 25,
+    "text": "63–78 ^ Singh 1999 , p. 116 ^ Smith 2000 , p. 4 ^ Winterbotham 2000 , p. 229. ^ Hinsley 1993 . ^ Copeland 2006 , p. 1 ^ Singh 1999 , p. 244 ^ Churchhouse 2002 , pp. 33, 34 ^ Budiansky 2000 , pp. 97–99 ^ Calvocoressi 2001 , p. 66 ^ a b Tutte 1998 ^ Churchhouse 2002 , p. 34 ^ The Bletchley Park 1944 Cryptographic Dictionary defined a depth as 1. A series of code messages reciphered with the same, or the same part of a, reciphering key especially when written under one another so that all the groups (usually one in each message) that are reciphered with the same group of the subtractor lie under each other and form a 'column'. (b) two or more messages in a transposition cipher that are of the same length and have been enciphered on the same key; (c) two or more messages in a machine or similar cipher that have been enciphered on the same machine-setting or on the same key. 2. be in depth: (of messages). Stand to each other in any of the relationships described above. The Bletchley Park 1944 Cryptographic Dictionary formatted by Tony Sale (c) 2001 (PDF) , p. 27 ^ Churchhouse 2002 , pp. 33, 86 ^ David Kahn Remarks on the 50th Anniversary of the National Security Agency , November 1, 2002. ^ Tim Greene, Network World, Former NSA tech chief: I don't trust the cloud Archived 2010-03-08 at the Wayback Machine ."
+  }
+]

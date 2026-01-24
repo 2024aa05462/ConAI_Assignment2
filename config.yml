@@ -1,0 +1,26 @@
+# Configuration for the Wikipedia Hybrid RAG corpus builder
+# You can override any of these at the CLI as flags
+
+fixed_size: 200         # number of fixed URLs (created once and reused)
+random_size: 300        # number of random URLs per run
+min_words_per_page: 200 # minimum plain-text words required to accept a page
+
+# Chunking parameters (token-based when tiktoken is available; otherwise approximated)
+chunk_min_tokens: 200
+chunk_max_tokens: 400
+chunk_overlap_tokens: 50
+
+# Networking / polite crawling
+request_delay_seconds: 0.15   # polite delay between requests
+max_retries: 3
+
+# Paths
+fixed_urls_path: data/fixed_urls.json
+output_dir: data/runs
+
+# Tokenizer preference
+# options: auto | simple | tiktoken
+# - auto: try tiktoken, fallback to simple
+# - simple: simple whitespace tokenizer
+# - tiktoken: requires tiktoken installed; fails if not present
+tokenizer: auto
