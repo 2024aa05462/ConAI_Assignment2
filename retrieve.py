@@ -53,12 +53,30 @@ def search_faiss(index_dir: Path, qvec: np.ndarray, k: int):
     return results
 
 
-def search_chroma(chroma_dir: Path, qtext: str, k: int):
+def search_chroma(chroma_dir: Path, qtext: str, k: int,  model_name: str):
     import chromadb
     from chromadb.config import Settings
+    from chromadb.utils import embedding_functions
+    from sentence_transformers import SentenceTransformer
     client = chromadb.PersistentClient(path=str(chroma_dir), settings=Settings(anonymized_telemetry=False))
+
+    # Load the same embedding model you specify in CLI
+    model = SentenceTransformer(model_name)
+    qvec = model.encode([qtext], convert_to_numpy=True).tolist()
+
     coll = client.get_collection('wikipedia_chunks')
-    out = coll.query(query_texts=[qtext], n_results=k, include=['documents','metadatas','distances'])
+    out = coll.query(query_embeddings=[qvec], n_results=k, include=['documents','metadatas','distances'])
+    # ef = embedding_functions.SentenceTransformerEmbeddingFunction(model_name=model_name)
+    # coll = client.get_collection('wikipedia_chunks', embedding_function=ef)
+
+    # try:
+    #     out = coll.query(query_texts=[qtext], n_results=k, include=['documents', 'metadatas', 'distances'])
+    # except Exception as e:
+    #     hint = (f"Chroma query failed. If the collection was built with a different embedding model, "
+    #             f"" f"re-run with --model set to that original model, or rebuild the collection with '{model_name}'. "
+    #             f"Original error: {e}")
+    #     raise RuntimeError(hint)
+
     results = []
     for i in range(len(out['ids'][0])):
         m = out['metadatas'][0][i]
@@ -92,7 +110,7 @@ def main():
         qvec = embed_query(model, args.query)
         results = search_faiss(Path(args.index), qvec, args.k)
     else:
-        results = search_chroma(Path(args.chroma_dir), args.query, args.k)
+        results = search_chroma(Path(args.chroma_dir), args.query, args.k, args.model)
 
     for rank, r in enumerate(results, 1):
         print(f"\n[{rank}] score={r['score']:.4f}  title={r['title']}  url={r['url']}")

@@ -177,6 +177,9 @@ Use an open‑source LLM (e.g., **Flan‑T5‑base**, **DistilGPT2**, **Llama‑
 Use `rrf_retrieve.py` to fuse dense + sparse results and write JSON:
 ```bash
 python rrf_retrieve.py   --query "quantum error correction stabilizer codes"   --dense-backend faiss --faiss-index data/indexes/faiss --model all-MiniLM-L6-v2 --topk-dense 20   --sparse-index data/indexes/bm25 --topk-sparse 50   --topn 12 --k-rrf 60   --out-json data/indexes/rrf/top12.json
+
+# Chroma (dense) + BM25 (sparse)
+python rrf_retrieve.py   --query "french revolution political causes"   --dense-backend chroma --chroma-dir data/indexes/chroma --model all-mpnet-base-v2 --topk-dense 20   --sparse-index data/indexes/bm25 --topk-sparse 50   --topn 12 --k-rrf 60   --out-json data/indexes/rrf/top12_chroma.json
 ```
 
 ### 2) Generate an answer from fused chunks
@@ -186,6 +189,11 @@ python generate_answer.py   --query "quantum error correction stabilizer codes" 
 
 # Causal LM (example): DistilGPT2
 python generate_answer.py   --query "quantum error correction stabilizer codes"   --fused data/indexes/rrf/top12.json   --model distilgpt2   --max-input-tokens 1500 --max-new-tokens 200   --temperature 0.7 --top-p 0.95 --top-k 50
+
+
+# Causal LM (example): DistilGPT2
+# Chroma (dense) + BM25 (sparse)
+python generate_answer.py   --query "french revolution political causes"   --fused data/indexes/rrf/top12_chroma.json   --model distilgpt2   --max-input-tokens 1500 --max-new-tokens 200   --temperature 0.7 --top-p 0.95 --top-k 50
 ```
 
 **Notes**
@@ -236,3 +244,181 @@ python app_gradio.py
 > - `bm25_index.py` → BM25
 ```
 ```
+```
+python generate_answer.py   --query "quantum error correction stabilizer codes"   --fused data/indexes/rrf/top12.json
+   --model distilgpt2   --max-input-tokens 1000 --max-new-tokens 200   --temperature 0.3 --top-p 0.95 --top-k 50   --out data/answers/qecc.json
+
+n the Streamlit sidebar:
+
+Generator: google/flan-t5-base
+Max input tokens: 512
+Max new tokens: 160
+Reorder by overlap: ✅
+Trim tokens per chunk: 160
+Use beam search: ✅
+num_beams: 4
+min_new_tokens: 64
+no_repeat_ngram_size: 3
+length_penalty: 1.0
+early_stopping: ✅
+```
+## Automated Evaluation – Question Generation
+
+Generate **100 Q&A pairs** from your Wikipedia corpus for automated evaluation. Produces diverse question types (**factual, comparative, inferential, multi-hop**) and stores ground truth with source IDs.
+
+### Usage
+```bash
+# Template-only (no LLM)
+python generate_qa.py   --chunks data/runs/<timestamp>/chunks.jsonl   --out data/eval/qa_pairs.jsonl   --total 100
+
+# With LLM for inferential QAs (e.g., Flan-T5-base)
+python generate_qa.py   --chunks data/runs/<timestamp>/chunks.jsonl   --out data/eval/qa_pairs.jsonl   --total 100   --llm-model google/flan-t5-base   --inferential 30
+```
+
+### Output (JSONL per line)
+```json
+{
+  "id": "qa:1737640000:00012",
+  "category": "comparative",
+  "question": "Which occurred earlier: 'The treaty was signed ...' or 'The battle took place ...'?",
+  "answer": "'The treaty ...' in 1815 is earlier than 'The battle ...' in 1853.",
+  "sources": ["wkp:abcd1234:00005", "wkp:89ab77cd:00003"],
+  "urls": ["https://en.wikipedia.org/wiki/Treaty_X", "https://en.wikipedia.org/wiki/Battle_Y"],
+  "titles": ["Treaty X", "Battle Y"],
+  "method": "template"
+}
+```
+
+**Notes**
+- Template generation requires no internet and works from your saved chunks.
+- LLM-based generation (optional) uses `transformers`; install via `requirements.txt` and ensure the model is available locally or via HF.
+- You can tune per-category counts with `--factual`, `--comparative`, `--inferential`, `--multihop`; script will rebalance to sum to `--total`.
+
+## Evaluation Metrics – MRR@URL
+
+Compute **Mean Reciprocal Rank (MRR)** at the **URL level** over your generated questions.
+For each question, we look at the **rank of the first correct URL** among retrieved results.
+
+**MRR** is the mean of `1/rank` across all questions (0 if the correct URL is not retrieved).
+
+### Examples
+```bash
+# FAISS (dense) retrieval
+python evaluate_mrr.py   --qa data/eval/qa_pairs.jsonl   --mode dense-faiss   --faiss-index data/indexes/faiss   --dense-model all-MiniLM-L6-v2   --k 50   --out data/eval/mrr_faiss
+
+# BM25 (sparse)
+python evaluate_mrr.py   --qa data/eval/qa_pairs.jsonl   --mode sparse-bm25   --bm25-index data/indexes/bm25   --k 50   --out data/eval/mrr_bm25
+
+# RRF (dense + sparse)
+python evaluate_mrr.py   --qa data/eval/qa_pairs.jsonl   --mode rrf   --faiss-index data/indexes/faiss   --bm25-index data/indexes/bm25   --dense-model all-MiniLM-L6-v2   --k 50   --out data/eval/mrr_rrf
+```
+
+### Outputs
+- `per_question.jsonl`: per-question details (retrieved URL list, rank, RR)
+- `summary.csv`: overall MRR@URL and hit@K
+
+This measures **how quickly the system identifies the correct source document**, independent of chunk ranks.
+
+## Generating Predictions for Answer Metrics
+
+The answer-quality evaluator (`evaluate_answer_metrics.py`) expects a predictions file:
+`data/eval/predictions.jsonl` with lines like `{ "id": ..., "prediction": "..." }`.
+
+Use the batch generator to create it from your QA set via the same retrieval + generation pipeline:
+
+```bash
+python generate_predictions.py   --qa data/eval/qa_pairs.jsonl   --out data/eval/predictions.jsonl   --mode rrf   --faiss-index data/indexes/faiss   --bm25-index data/indexes/bm25   --dense-model all-MiniLM-L6-v2   --topk 50 --topn 10   --gen-model google/flan-t5-base   --max-input-tokens 512 --max-new-tokens 160   --use-beams --num-beams 4 --min-new-tokens 64 --no-repeat-ngram-size 3
+```
+
+
+
+## Additional Custom Metrics
+
+We provide two additional metrics beyond MRR to holistically evaluate your RAG system.
+
+### 1) Retrieval – Recall@K (URL) & nDCG@K (URL)
+**Why important?**  
+- *Recall@K* measures evidence coverage: can the retriever surface the correct Wikipedia URL(s) within top‑K?  
+- *nDCG@K* measures ranking quality: are correct URLs near the top (discounted by position)?  
+Both are critical because generators only see a small slice of retrieved context.
+
+**Math**  
+- **Recall@K** = |R ∩ L| / |R|, where R is the set of gold URLs, L is the top‑K retrieved URLs.  
+- **nDCG@K** = DCG@K / IDCG@K, with binary relevance:  
+  DCG@K = Σ_{i=1..K} (rel_i / log2(i+1)), rel_i∈{0,1};  
+  IDCG@K = Σ_{i=1..min(K,|R|)} (1 / log2(i+1)).
+
+**Interpretation**  
+- *Recall@K*→1 implies the correct document is usually present; *nDCG@K*→1 implies it’s ranked high.
+
+**Run**  
+```bash
+python evaluate_retrieval_metrics.py   --qa data/eval/qa_pairs.jsonl   --mode rrf   --faiss-index data/indexes/faiss   --bm25-index data/indexes/bm25   --dense-model all-MiniLM-L6-v2   --k 50   --out data/eval/retrieval_rrf
+```
+
+### 2) Answer Quality – Token‑level F1 (and EM)
+**Why important?**  
+Generators may paraphrase; F1 captures partial correctness (overlapping tokens), while **EM** captures strict exactness. Together they reflect *fidelity* to gold answers.
+
+**Math**  
+Normalize (lowercase, remove punctuation & articles, collapse spaces); tokenize by whitespace.  
+Precision = |overlap|/|pred|, Recall = |overlap|/|gold|, F1 = 2PR/(P+R).  
+EM = 1 if normalized strings match exactly; otherwise 0.
+
+**Interpretation**  
+- *F1*→1 means predictions largely overlap with gold tokens; *EM*→1 means exact string match.
+
+**Run**  
+Provide a predictions file with lines like `{ "id": ..., "prediction": "..." }`. Then:
+```bash
+python evaluate_answer_metrics.py   --qa data/eval/qa_pairs.jsonl   --pred data/eval/predictions.jsonl   --out data/eval/answer_quality
+```
+
+## Innovative Evaluation Suite
+
+This suite adds advanced evaluation capabilities:
+
+### Adversarial Testing
+Generate robust test questions (paraphrase, negation, unanswerable) to stress the pipeline.
+```bash
+python adversarial_tests.py   --qa data/eval/qa_pairs.jsonl   --out data/eval/adversarial_qa.jsonl   --llm-model google/flan-t5-base
+```
+
+### Ablation Studies
+Compare **dense vs sparse vs RRF**, sweep **K/N/k_rrf**, and evaluate retrieval (MRR/Recall/nDCG) + answer (F1/EM).
+```bash
+python ablation_study.py   --qa data/eval/qa_pairs.jsonl   --out data/eval/ablation   --faiss-index data/indexes/faiss   --bm25-index data/indexes/bm25   --dense-model all-MiniLM-L6-v2   --gen-model google/flan-t5-base   --Ks 20 50 --Ns 6 10 --k-rrf 30 60 90
+```
+
+### Error Analysis
+Categorize failures (retrieval, generation, context issues) and produce plots.
+```bash
+python error_analysis.py   --qa data/eval/qa_pairs.jsonl   --pred data/eval/predictions.jsonl   --mode rrf --faiss-index data/indexes/faiss --bm25-index data/indexes/bm25   --dense-model all-MiniLM-L6-v2 --k 50 --topn 10   --out data/eval/error_analysis
+```
+
+### LLM-as-Judge
+Score answers on factual accuracy, completeness, relevance, and coherence with explanations.
+```bash
+python llm_judge.py   --qa data/eval/qa_pairs.jsonl   --pred data/eval/predictions.jsonl   --mode rrf --faiss-index data/indexes/faiss --bm25-index data/indexes/bm25   --dense-model all-MiniLM-L6-v2 --topn 6   --judge-model google/flan-t5-base   --out data/eval/judge
+```
+
+### Confidence Calibration
+Calibrate confidence (retrieval-based + self-judged) against correctness (EM) and plot curve.
+```bash
+python confidence_calibration.py   --qa data/eval/qa_pairs.jsonl   --pred data/eval/predictions.jsonl   --faiss-index data/indexes/faiss --bm25-index data/indexes/bm25   --dense-model all-MiniLM-L6-v2 --topk 50 --k-rrf 60   --use-self-judge --judge-model google/flan-t5-base   --out data/eval/calibration
+```
+
+### Novel Metrics
+Compute hallucination rate, entity coverage, and answer diversity.
+```bash
+python novel_metrics.py   --qa data/eval/qa_pairs.jsonl   --pred data/eval/predictions.jsonl   --mode rrf --faiss-index data/indexes/faiss --bm25-index data/indexes/bm25   --dense-model all-MiniLM-L6-v2 --topn 6   --out data/eval/novel
+```
+
+### Interactive Dashboard
+Inspect all artifacts in one place.
+```bash
+streamlit run dashboard.py
+```
+Set **Base eval dir** to `data/eval` or any ablation folder.
+
+**Note:** Some features use local HF models (Flan‑T5‑base) and require `transformers` installed.

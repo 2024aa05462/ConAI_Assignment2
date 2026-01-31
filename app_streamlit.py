@@ -47,6 +47,21 @@ top_p = st.sidebar.slider("Top-p", 0.1, 1.0, 0.95, 0.01)
 top_k = st.sidebar.number_input("Top-k", min_value=0, max_value=200, value=50)
 
 st.sidebar.caption("Note: Ensure indexes are built before querying.")
+reorder_by_overlap = st.sidebar.checkbox("Reorder by query-keyword overlap", value=True)
+trim_per_block = st.sidebar.number_input("Trim tokens per chunk", min_value=0, max_value=512, value=160, step=16)
+
+# Decoding controls
+st.sidebar.subheader("Decoding Controls")
+# For T5-base, prefer beam search (deterministic) over sampling
+use_beams = st.sidebar.checkbox("Use beam search (recommended for T5)", value=True)
+num_beams = st.sidebar.number_input("num_beams", min_value=1, max_value=8, value=4, step=1)
+min_new_tokens = st.sidebar.number_input("min_new_tokens", min_value=0, max_value=1024, value=64, step=16)
+no_repeat_ngram_size = st.sidebar.number_input("no_repeat_ngram_size", min_value=0, max_value=10, value=3, step=1)
+length_penalty = st.sidebar.number_input("length_penalty", min_value=0.0, max_value=5.0, value=1.0, step=0.1)
+repetition_penalty = st.sidebar.number_input("repetition_penalty", min_value=0.0, max_value=5.0, value=1.0, step=0.1)
+early_stopping = st.sidebar.checkbox("early_stopping", value=True)
+
+
 
 # -----------------------------
 # Caching loaders
@@ -177,7 +192,19 @@ if run:
         top_p=float(top_p),
         top_k=int(top_k),
         system_prompt=None,
-        out_path=None,
+        # out_path=None,
+
+        out_path=Path("data/answers/_streamlit_latest.json"),
+        reorder_by_overlap=reorder_by_overlap,
+        trim_per_block=int(trim_per_block),
+
+        min_new_tokens=int(min_new_tokens),
+        num_beams=int(num_beams) if use_beams else None,
+        no_repeat_ngram_size=int(no_repeat_ngram_size) if no_repeat_ngram_size > 0 else None,
+        length_penalty=float(length_penalty),
+        repetition_penalty=float(repetition_penalty) if repetition_penalty > 0 else None,
+        early_stopping=bool(early_stopping),
+
     )
     t3 = time.time()
     generation_time = t3 - t2
@@ -187,7 +214,14 @@ if run:
         st.subheader("Answer")
         st.write(answer)
         st.caption(f"Retrieval: {retrieval_time:.2f}s · Generation: {generation_time:.2f}s · Total: {(t3 - t0):.2f}s")
-
+    try:
+        out_meta_path = Path("data/answers/_streamlit_latest.json")
+        if out_meta_path.exists():
+            meta = json.loads(out_meta_path.read_text(encoding='utf-8'))
+            used = meta.get('used_chunks', [])
+            st.caption(f"Packed {len(used)} chunk(s) into the prompt.")
+    except Exception:
+        pass
     with col_chunks:
         st.subheader("Top Fused Chunks (RRF)")
         for rank, item in enumerate(fused, 1):
@@ -202,3 +236,6 @@ if run:
                 ds = dense_score_map.get(cid)
                 ss = sparse_score_map.get(cid)
                 st.caption(f"chunk {item['chunk_index']}/{item['total_chunks']} · dense_score={ds} · bm25_score={ss}")
+
+
+

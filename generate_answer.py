@@ -21,6 +21,24 @@ from typing import Dict, List, Tuple
 import torch
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM, AutoModelForCausalLM
 
+# --- add near imports ---
+import re
+
+def _keywords(text: str) -> set:
+    toks = re.findall(r"[a-zA-Z0-9]+", text.lower())
+    stop = {"the","a","an","and","or","of","to","in","on","for","with","as","is","are","was","were"}
+    return {t for t in toks if len(t) > 2 and t not in stop}
+
+def _overlap_score(query: str, chunk_text: str) -> int:
+    qk = _keywords(query)
+    ck = _keywords(chunk_text)
+    return len(qk & ck)
+
+def _trim_to_tokens(tokenizer, text: str, max_tokens: int) -> str:
+    if max_tokens is None or max_tokens <= 0:
+        return text
+    ids = tokenizer.encode(text, add_special_tokens=False, truncation=True, max_length=max_tokens)
+    return tokenizer.decode(ids, skip_special_tokens=True)
 
 def load_fused(path: Path) -> List[Dict]:
     data = json.loads(path.read_text(encoding='utf-8'))
@@ -90,7 +108,8 @@ def _get_encoder_limit(tokenizer, model) -> int:
     return 2048
 
 
-def pack_context(tokenizer, prompt_builder, query: str, fused: List[Dict], encoder_limit: int, reserve_new_tokens: int, system_prompt: str = None) -> Tuple[str, List[Dict]]:
+def pack_context(tokenizer, prompt_builder, query: str, fused: List[Dict],
+                 encoder_limit: int, reserve_new_tokens: int, system_prompt: str = None) -> Tuple[str, List[Dict]]:
     """Greedy pack context blocks, ensuring final tokenized prompt length <= encoder_limit - reserve_new_tokens"""
     formatted_blocks = format_context_items(fused)
     selected_blocks: List[str] = []
@@ -98,10 +117,21 @@ def pack_context(tokenizer, prompt_builder, query: str, fused: List[Dict], encod
 
     budget = max(0, encoder_limit - reserve_new_tokens)
 
+    # Helper that returns token count with truncation to avoid max-length warnings
+    def count_tokens(s: str) -> int:
+        return len(
+            tokenizer.encode(
+                s,
+                add_special_tokens=True,
+                truncation=True,
+                max_length=encoder_limit,
+            )
+        )
+
     for block, item in zip(formatted_blocks, fused):
         trial_blocks = selected_blocks + [block]
         trial_prompt = prompt_builder(query, trial_blocks, system_prompt)
-        tlen = len(tokenizer.encode(trial_prompt, add_special_tokens=True))
+        tlen = count_tokens(trial_prompt)
         if tlen <= budget:
             selected_blocks.append(block)
             selected_items.append(item)
@@ -110,8 +140,8 @@ def pack_context(tokenizer, prompt_builder, query: str, fused: List[Dict], encod
 
     final_prompt = prompt_builder(query, selected_blocks, system_prompt)
 
-    # Extra safety: pop until it fits (handles tokenizer quirks)
-    while len(tokenizer.encode(final_prompt, add_special_tokens=True)) > budget and selected_blocks:
+    # Extra safety: pop until it fits in case of tokenizer quirks
+    while count_tokens(final_prompt) > budget and selected_blocks:
         selected_blocks.pop()
         selected_items.pop()
         final_prompt = prompt_builder(query, selected_blocks, system_prompt)
@@ -121,7 +151,18 @@ def pack_context(tokenizer, prompt_builder, query: str, fused: List[Dict], encod
 
 def generate_answer(model_name: str, query: str, fused_path: Path, max_input_tokens: int, max_new_tokens: int,
                     temperature: float, top_p: float, top_k: int, system_prompt: str = None, out_path: Path = None,
-                    strict_truncate: bool = True):
+                    strict_truncate: bool = True,reorder_by_overlap: bool = True,trim_per_block: int | None = 160,
+                    min_new_tokens: int = 64,
+                    num_beams: int | None = None,
+                    no_repeat_ngram_size: int | None = 3,
+                    length_penalty: float | None = 1.0,
+                    repetition_penalty: float | None = None,
+                    early_stopping: bool | None = True
+):
+    fused = load_fused(fused_path)
+    if not fused:
+        raise ValueError(...)
+
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
 
     fused = load_fused(fused_path)
@@ -134,6 +175,21 @@ def generate_answer(model_name: str, query: str, fused_path: Path, max_input_tok
     # For GPT-style tokenizers with no pad token, use eos as pad
     if mtype == 'causal' and tokenizer.pad_token is None and tokenizer.eos_token is not None:
         tokenizer.pad_token = tokenizer.eos_token
+
+    # --- Reorder by query-keyword overlap (descending) ---
+    if reorder_by_overlap:
+        for it in fused:
+            it["_kw_score"] = _overlap_score(query, it.get("text", ""))
+        fused.sort(key=lambda x: x.get("_kw_score", 0), reverse=True)
+
+    # --- Trim each block to conserve encoder budget ---
+    if trim_per_block is not None and trim_per_block > 0:
+        trimmed = []
+        for it in fused:
+            it2 = dict(it)
+            it2["text"] = _trim_to_tokens(tokenizer, it.get("text", ""), int(trim_per_block))
+            trimmed.append(it2)
+        fused = trimmed
 
     if mtype == 'seq2seq':
         model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
@@ -189,7 +245,27 @@ def generate_answer(model_name: str, query: str, fused_path: Path, max_input_tok
         temperature=max(0.0, float(temperature)),
         top_p=float(top_p),
         do_sample=(float(temperature) > 0.0),
+        min_new_tokens=max(0, int(min_new_tokens)),
     )
+
+    # Apply seq2seq-friendly defaults if none provided
+    if num_beams is not None and int(num_beams) > 0:
+        gen_kwargs["num_beams"] = int(num_beams)
+        # When using beams, sampling is typically off
+        gen_kwargs["do_sample"] = False
+
+    if no_repeat_ngram_size is not None:
+        gen_kwargs["no_repeat_ngram_size"] = int(no_repeat_ngram_size)
+
+    if length_penalty is not None:
+        gen_kwargs["length_penalty"] = float(length_penalty)
+
+    if repetition_penalty is not None:
+        gen_kwargs["repetition_penalty"] = float(repetition_penalty)
+
+    if early_stopping is not None:
+        gen_kwargs["early_stopping"] = bool(early_stopping)
+
     if top_k is not None and int(top_k) > 0:
         gen_kwargs['top_k'] = int(top_k)
 

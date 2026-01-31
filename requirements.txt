@@ -19,3 +19,6 @@ accelerate>=0.29.3
 
 streamlit>=1.37.0
 gradio>=4.40.0
+
+
+matplotlib

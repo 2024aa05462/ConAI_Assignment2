@@ -37,9 +37,27 @@ import numpy as np
 # Dense retrieval helpers
 # ------------------------
 
+# In rrf_retrieve.py
+
 def get_st_model(name: str):
     from sentence_transformers import SentenceTransformer
-    return SentenceTransformer(name)
+    m = SentenceTransformer(name)
+    # Enforce safe max length to avoid >512 warnings on BERT/RoBERTa-like models
+    try:
+        if hasattr(m, "max_seq_length") and (m.max_seq_length is None or m.max_seq_length > 512):
+            m.max_seq_length = 512
+        tok = getattr(m, "tokenizer", None)
+        if tok is not None:
+            try:
+                # Keep tokenizer capped at 512 so any encode() calls truncate
+                tok.model_max_length = min(getattr(tok, "model_max_length", 512) or 512, 512)
+                if hasattr(tok, "init_kwargs"):
+                    tok.init_kwargs["model_max_length"] = 512
+            except Exception:
+                pass
+    except Exception:
+        pass
+    return m
 
 
 def embed_and_normalize(model, texts: List[str]) -> np.ndarray:
